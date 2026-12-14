@@ -360,3 +360,15 @@ match dane:
         print("Błędny typ danych")
 # Lista z trzema elementami a=1, b=2, c=3
 # Słownik: Radek, wiek: 43
+
+
+lista = [1, 2]
+lista2 = [3, 4]
+
+lista.append(lista2)
+print(lista)  # [1, 2, [3, 4]]
+
+lista = [1, 2]
+lista2 = [3, 4]
+lista.extend(lista2)  # rozpakowanie sekwencji
+print(lista)  # [1, 2, 3, 4]
