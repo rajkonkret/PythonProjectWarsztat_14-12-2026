@@ -149,6 +149,8 @@ for i in enumerate(imiona, 111):
 # (114, 'Nadia')
 # (115, 'Michał')
 # krotka - tuple - niemutowalna kolekcji, do odczytu
+# pozwala lepiej zaradzać pamięcia
+
 # (115, 'Michał') => 115 Michał
 for i in enumerate(imiona, 111):
     print(i[0], i[1])
