@@ -322,3 +322,41 @@ name2 = "groß"
 
 print(name1.lower() == name2.lower())  # False
 print(name1.casefold() == name2.casefold())  # True
+
+odp = "Radek"
+
+if odp == "radek":
+    print("Radek")
+elif odp == "Tomek":
+    print("Tomek")
+else:
+    print("Nie znam Cię")
+# Nie znam Cię
+
+# od pythona 3.10 -> match case
+
+# odp = input("Podaj imię: ")
+#
+# # strip() - z początku i konca usunie białe znaki
+# # More specifically, make the first character have upper case and the rest lower case.
+# match odp.casefold().strip().capitalize():
+#     case "Radek":
+#         print("Ok")
+#     case "Tomek":
+#         print("Też ok")
+#     case _: # odpowiednik else
+#         print("Nie znam")
+
+# dane = [1, 2, 3]
+dane = {"nazwa": "Radek", "wiek": 43}
+match dane:
+    case [a, b, c]:
+        print(f"Lista z trzema elementami {a=}, {b=}, {c=}")
+
+    case {"nazwa": n, "wiek": w}:
+        print(f"Słownik: {n}, wiek: {w}")
+
+    case _:
+        print("Błędny typ danych")
+# Lista z trzema elementami a=1, b=2, c=3
+# Słownik: Radek, wiek: 43
