@@ -138,3 +138,43 @@ print(imiona)  # ['Jan', 'Piotr', 'Anna', 'Nadia', 'Michał']
 del lista_p2
 # ['Jan', 'Piotr', 'Anna', 'Nadia', 'Michał']
 # print(lista_p2)  # NameError: name 'lista_p2' is not defined. Did you mean: 'lista_p'?
+
+# numerowanie kolekcji
+# 111 Radek
+for i in enumerate(imiona, 111):
+    print(i)
+# (111, 'Jan')
+# (112, 'Piotr')
+# (113, 'Anna')
+# (114, 'Nadia')
+# (115, 'Michał')
+# krotka - tuple - niemutowalna kolekcji, do odczytu
+# (115, 'Michał') => 115 Michał
+for i in enumerate(imiona, 111):
+    print(i[0], i[1])
+# 111 Jan
+# 112 Piotr
+# 113 Anna
+# 114 Nadia
+# 115 Michał
+a, b = (115, 'Michał')  # rozpakowanie krotki
+print(a, b)  # 115 Michał
+
+for index, wartosc in enumerate(imiona, 111):
+    print(index, wartosc)
+    print(f"index -> {index}, wartosc -> {wartosc}")
+# 111 Jan
+# 112 Piotr
+# 113 Anna
+# 114 Nadia
+# 115 Michał
+# index -> 115, wartosc -> Michał
+
+print(
+    "index -> {}, wartosc -> {}".format(index, wartosc),
+)  # index -> 115, wartosc -> Michał
+
+print("index:", index, "wartosc:", wartosc)  # index: 115 wartosc: Michał
+
+# dedykowana do logów, lazy
+print("a: %i b: %s" % (index, wartosc))  # a: 115 b: Michał
