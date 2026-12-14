@@ -1,6 +1,7 @@
 # https://peps.python.org/pep-0008/
 # lower_case_with_underscores -> snake_case
 import sys
+from pstats import add_callers
 
 print("")
 print('')
@@ -207,3 +208,58 @@ qimie = list(imiona)
 print(id(pimie))  # 2183234666304
 print(id(qimie))  # 2183236826688
 print(id(imiona))  # 2183231888448
+
+# zbiór, set
+# przechowuje unikalne wartości
+# nie zachowuje kolejności
+# nie ma indeksu
+# hashowane
+
+drzewa = {'jodła', 'buk', "Świerk", 'dąb', "klon"}
+print(drzewa)
+# {'Świerk', 'dąb', 'buk', 'jodła', 'klon'}
+
+drzewa.add("osika")
+drzewa.add("osika")
+drzewa.add("osika")
+drzewa.add("osika")
+print(drzewa)
+# {'osika', 'klon', 'Świerk', 'buk', 'jodła', 'dąb'}
+print(type(drzewa))  # <class 'set'>
+
+# pusty zbiór
+pusty_zbior = set()
+print(pusty_zbior)  # set()
+
+lista = [1, 2, 3, 44, 5, 7, 7, 6, 6, 5, 1, 2, 3]
+zbior = set(lista)
+print(zbior)  # {1, 2, 3, 5, 6, 7, 44} - brak zachowania kolejności
+
+# słownik - klucz:wartosc
+# { "name":"John", "age":30, "city":None } # none -> null
+# json - słownik jest odwzorowaniem jsona
+pusty_slownik = {}
+print(type(pusty_slownik))
+print(pusty_slownik)  # {}
+
+osoba = {
+    "id": 89,
+    "imie": "Tadeusz",
+    "rok": 1976,
+    "miasto": "Łódź",
+}
+print(osoba)
+# {'id': 89, 'imie': 'Tadeusz', 'rok': 1976, 'miasto': 'Łódź'}
+print(type(osoba))
+# <class 'dict'>
+
+print(osoba['miasto'])  # Łódź
+# print(osoba['Miasto'])  # KeyError: 'Miasto'
+
+print(osoba.get('miasto'))  # Łódź
+print(osoba.get('Miasto'))  # None
+print(osoba.get('Miasto', "Barcelona"))  # Barcelona
+
+if osoba.get("miasto"):
+    print(osoba.get("miasto"))
+# Łódź
