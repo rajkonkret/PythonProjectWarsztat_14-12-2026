@@ -274,3 +274,5 @@ print(dict.fromkeys(lista))
 # {1: None, 2: None, 3: None, 4: None, 7: None, 6: None, 5: None}
 print(list(dict.fromkeys(lista)))
 # [1, 2, 3, 4, 7, 6, 5] nie tracimy kolejnosci
+
+# Counter
