@@ -263,3 +263,8 @@ print(osoba.get('Miasto', "Barcelona"))  # Barcelona
 if osoba.get("miasto"):
     print(osoba.get("miasto"))
 # Łódź
+
+print(osoba.keys())  # dict_keys(['id', 'imie', 'rok', 'miasto'])
+print(osoba.values())  # dict_values([89, 'Tadeusz', 1976, 'Łódź'])
+print(osoba.items())
+# dict_items([('id', 89), ('imie', 'Tadeusz'), ('rok', 1976), ('miasto', 'Łódź')])
