@@ -19,6 +19,47 @@ zmienna()
 zmienna()
 zmienna()
 
+
 # zrobic funkcję plik()
 # funkcja przyjuje parametr: zapis, odczyt
 # w zalezności od parametru zwróci odpowiednią funkcję (adres)
+
+def plik(zadanie):
+    print("Sprawdzam dysk...")
+
+    def zapis():
+        print('Zapis danych do pliku...')
+
+    def odczyt():
+        print("Odczyt danych z pliku...")
+
+    if zadanie == "zapis":
+        return zapis
+    else:
+        return odczyt
+
+
+zapis_pliku = plik("zapis")
+zapis_pliku()
+zapis_pliku()
+zapis_pliku()
+zapis_pliku()
+zapis_pliku()
+zapis_pliku()
+zapis_pliku()
+zapis_pliku()
+
+odczyt_pliku = plik("odczyt")
+odczyt_pliku()
+odczyt_pliku()
+odczyt_pliku()
+odczyt_pliku()
+odczyt_pliku()
+odczyt_pliku()
+odczyt_pliku()
+
+zapis_pliku()
+
+fh = open("test.txt", "w")
+fh.write("Zapisane\n")
+fh.close()
