@@ -115,3 +115,26 @@ lista_p = []
 lista_p2 = list()
 print(lista_p)  # []
 print(lista_p2)  # []
+
+lista_p.append("Karol")
+print(lista_p)  # ['Karol']
+lista_p.append("Radek")
+lista_p.append("Anna")
+lista_p.append("Tomek")
+lista_p.append("Marek")
+print(lista_p)
+# ['Karol', 'Radek', 'Anna', 'Tomek', 'Marek']
+
+lista_p.insert(1, "Jan")
+print(lista_p)  # ['Karol', 'Jan', 'Radek', 'Anna', 'Tomek', 'Marek']
+
+lista_p.remove("Jan")  # pierwszy z lewej
+print(lista_p)  # ['Karol', 'Radek', 'Anna', 'Tomek', 'Marek']
+
+# garbage collector
+del imiona[3]
+print(imiona)  # ['Jan', 'Piotr', 'Anna', 'Nadia', 'Michał']
+
+del lista_p2
+# ['Jan', 'Piotr', 'Anna', 'Nadia', 'Michał']
+# print(lista_p2)  # NameError: name 'lista_p2' is not defined. Did you mean: 'lista_p'?
