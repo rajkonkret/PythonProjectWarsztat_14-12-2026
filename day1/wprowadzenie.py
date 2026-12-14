@@ -276,3 +276,40 @@ print(list(dict.fromkeys(lista)))
 # [1, 2, 3, 4, 7, 6, 5] nie tracimy kolejnosci
 
 # Counter
+
+# pętle
+# while - sterowana warunkiem
+licznik = 0
+while True:
+    print("Dane")
+    licznik += 1
+    if licznik > 8:
+        break
+
+licznik = 0
+while licznik < 8:
+    licznik += 1
+    print("Licznik dane 2")
+
+przekaski = ['hotdog', 'pizza', 'hamburger', "frytki"]
+
+choice = input("Podaj przekąskę:")
+
+# wybor = ""
+# while wybor not in przekaski:
+#     wybor = input("Podaj przekąskę")
+
+prompt = "Podaj przekąskę"
+
+#  operator morsa, walrus operator
+while (choice := input(prompt)) not in przekaski:
+    print("Nie ma")
+# Podaj przekąskę:ser
+# Podaj przekąskępizza
+
+name = "Radek"
+# gdy długosc tekstu wieksza niz 4 wypisac:
+# Długośc wieksza ni 4, wynosi: ...
+
+if (length := len(name)) > 4:
+    print(f"Długoś tekstu większa niż 4, wynosi: {length}")
