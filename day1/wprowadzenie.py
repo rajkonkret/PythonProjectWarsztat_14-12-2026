@@ -81,3 +81,37 @@ print(bool(""))  # False
 
 print(bool("0"))  # True
 print(bool(0))  # False
+
+# complex
+
+# kolekcje, sekwencje
+# moze przechowywac dowolna ilość danych, dowolne typu na raz
+
+# lista - zachowuje kolejnośc przy dodawaniu eleemntów, mutowalna
+imiona = ['Jan', "Piotr", "Anna", "Rafał", "Nadia", "Michał"]
+print(imiona)
+# ['Jan', 'Piotr', 'Anna', 'Rafał', 'Nadia', 'Michał']
+#    0       1        2       3        4        5
+#    -6      -5       -4      -3       -2       -1
+print(imiona[len(imiona) - 1])  # Michał
+print(imiona[-1])  # Michał
+
+print(imiona[-2])  # Nadia
+print(imiona[1])  # Piotr
+
+# slicowanie - fragment listy
+print(imiona[2:4])  # ['Anna', 'Rafał'], z prawej otwarty
+print(imiona[1:])  # z ostatnim włacznie, ['Piotr', 'Anna', 'Rafał', 'Nadia', 'Michał']
+
+print(imiona[10:35])  # []
+print(imiona[3:0])  # []
+print(imiona[-3:0])  # []
+print(imiona[0:-3])  # ['Jan', 'Piotr', 'Anna']
+
+imiona_p = imiona[::2]  # [start:stop:krok] #
+print(imiona_p)  # ['Jan', 'Anna', 'Nadia']
+
+lista_p = []
+lista_p2 = list()
+print(lista_p)  # []
+print(lista_p2)  # []
