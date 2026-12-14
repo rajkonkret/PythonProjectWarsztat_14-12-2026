@@ -178,3 +178,30 @@ print("index:", index, "wartosc:", wartosc)  # index: 115 wartosc: Michał
 
 # dedykowana do logów, lazy
 print("a: %i b: %s" % (index, wartosc))  # a: 115 b: Michał
+
+nowe_imie = imiona  # kopia referencja, adres w pamieci
+print(nowe_imie)
+print(imiona)
+# ['Jan', 'Piotr', 'Anna', 'Nadia', 'Michał']
+# ['Jan', 'Piotr', 'Anna', 'Nadia', 'Michał']
+nowa_lista = imiona.copy()  # kopia elementów
+
+imiona.clear()  # usunięcie wszystkich elementów z listy
+print(nowe_imie)  # []
+print(imiona)  # []
+
+print(id(imiona))  # 2268558056512
+print(id(nowe_imie))  # 2268558056512
+print(nowa_lista)  # ['Jan', 'Piotr', 'Anna', 'Nadia', 'Michał']
+
+nowe_imie.append("Radek")
+print(imiona)
+print(nowe_imie)
+# ['Radek']
+# ['Radek']
+
+pimie = imiona[:]
+qimie = list(imiona)
+print(id(pimie))  # 2183234666304
+print(id(qimie))  # 2183236826688
+print(id(imiona))  # 2183231888448
