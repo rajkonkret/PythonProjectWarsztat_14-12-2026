@@ -291,25 +291,34 @@ while licznik < 8:
     licznik += 1
     print("Licznik dane 2")
 
-przekaski = ['hotdog', 'pizza', 'hamburger', "frytki"]
-
-choice = input("Podaj przekąskę:")
-
-# wybor = ""
-# while wybor not in przekaski:
-#     wybor = input("Podaj przekąskę")
-
-prompt = "Podaj przekąskę"
+# przekaski = ['hotdog', 'pizza', 'hamburger', "frytki"]
+#
+# choice = input("Podaj przekąskę:")
+#
+# # wybor = ""
+# # while wybor not in przekaski:
+# #     wybor = input("Podaj przekąskę")
+#
+# prompt = "Podaj przekąskę"
 
 #  operator morsa, walrus operator
-while (choice := input(prompt)) not in przekaski:
-    print("Nie ma")
-# Podaj przekąskę:ser
-# Podaj przekąskępizza
+# while (choice := input(prompt)) not in przekaski:
+#     print("Nie ma")
+# # Podaj przekąskę:ser
+# # Podaj przekąskępizza
+#
+# name = "Radek"
+# # gdy długosc tekstu wieksza niz 4 wypisac:
+# # Długośc wieksza ni 4, wynosi: ...
+#
+# if (length := len(name)) > 4:
+#     print(f"Długoś tekstu większa niż 4, wynosi: {length}")
+#     # Długoś tekstu większa niż 4, wynosi: 5
 
-name = "Radek"
-# gdy długosc tekstu wieksza niz 4 wypisac:
-# Długośc wieksza ni 4, wynosi: ...
+print(chr(223))  # ß, wypisuje znak o kodzie
 
-if (length := len(name)) > 4:
-    print(f"Długoś tekstu większa niż 4, wynosi: {length}")
+name1 = "GROSS"
+name2 = "groß"
+
+print(name1.lower() == name2.lower())  # False
+print(name1.casefold() == name2.casefold())  # True
