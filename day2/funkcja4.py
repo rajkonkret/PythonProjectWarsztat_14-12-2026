@@ -74,3 +74,22 @@ print(f"Zastosowanie filter(): {list(filter(lambda x: x > 10 and x < 100, liczby
 print(f"Zastosowanie filter(): {list(filter(lambda x: 10 < x < 100, liczby))}")
 # Zastosowanie filter(): [23, 45, 67, 89]
 
+r0 = {'miasto': "Kielce"}
+r1 = {"miasto": "Kielce", 'ZIP': "25-900"}
+
+print(r0['miasto'])
+print(r1['miasto'])
+# Kielce
+# Kielce
+
+print(r1['ZIP'])
+# print(r0['ZIP']) # KeyError: 'ZIP'
+
+d_zip = lambda row: row.setdefault("ZIP", "00-000")
+print(d_zip(r0))
+print(d_zip(r1))
+print(r0)
+print(r1)
+# 25-900
+# {'miasto': 'Kielce', 'ZIP': '00-000'}
+# {'miasto': 'Kielce', 'ZIP': '25-900'}
