@@ -172,3 +172,28 @@ pracownicy = [
     {"imie": "Marek", "pensja": 12000, "wiek": 35},
 ]
 
+# pracownik z najwyższą pensją
+# najmłodszy
+najlepiej_oplacany = max(
+    pracownicy,
+    key=lambda osoba: osoba['pensja'],
+)
+print(najlepiej_oplacany)  # {'imie': 'Radek', 'pensja': 17500, 'wiek': 41}
+
+najmlodszy = min(
+    pracownicy,
+    key=lambda osoba: osoba['wiek'],
+)
+print(najmlodszy)
+# {'imie': 'Tomek', 'pensja': 6500, 'wiek': 29}
+
+# itemgetter
+from operator import itemgetter
+
+posortowani = sorted(
+    pracownicy,
+    key=itemgetter('pensja'),  # lambda osoba: osoba['pensja']
+)
+
+print(posortowani)
+
