@@ -51,3 +51,25 @@ nested_data = {
     },
     "f": [6, 7],
 }
+
+
+# isinstance
+
+def sum_nested(data):
+    total = 0
+
+    if isinstance(data, dict):
+        for value in data.values():
+            total += sum_nested(value)
+    elif isinstance(data, list):
+        for item in data:
+            total += sum_nested(item)
+    elif isinstance(data, (int, float)):
+        total += data
+
+    return total
+
+
+result = sum_nested(nested_data)
+print("Sum nested is:", result)
+# Sum nested is: 28
