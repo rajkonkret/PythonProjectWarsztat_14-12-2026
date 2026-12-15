@@ -1,0 +1,76 @@
+# lambda - skrócony zapis funkcji
+# lambda zwraca wynik
+# funkcja anonimowa - nie ma nazwy, możliwośc wykonania w miejscu deklaracji
+from functools import reduce, lru_cache
+
+
+def liczymy(x, y):
+    return x + y
+
+
+print(liczymy(7, 9))  # 16
+
+liczmym2 = lambda x, y: x + y
+print(liczmym2(9, 34))  # 43
+# mapowanie
+liczby = [3, 6, 9, 23, 45, 67, 89, 100, 200, 500]
+
+# stworzyc liste z tymi wartosciami, podniesionymi do potęgi 2
+lista_wyn = []
+for i in liczby:
+    lista_wyn.append(i ** 2)
+print(lista_wyn)
+# [9, 36, 81, 529, 2025, 4489, 7921, 10000, 40000, 250000]
+
+# list comprehensions
+print([i ** 2 for i in liczby])
+
+
+# [9, 36, 81, 529, 2025, 4489, 7921, 10000, 40000, 250000]
+
+def zmien(x):
+    return x ** 2
+
+
+lista_wyn2 = []
+for i in liczby:
+    lista_wyn2.append(zmien(i))
+print(lista_wyn2)
+# [9, 36, 81, 529, 2025, 4489, 7921, 10000, 40000, 250000]
+
+# map() - na kolekcji wykonuje zadaną funkcję
+# funkcja wyższego rzędu
+
+print(f"Zastosowanie map(): {list(map(zmien, liczby))}")
+# Zastosowanie map(): [9, 36, 81, 529, 2025, 4489, 7921, 10000, 40000, 250000]
+
+# lambda jako funkcja anonimowa
+print(f"Zastosowanie map(): {list(map(lambda z: z ** 2, liczby))}")
+print(f"Zastosowanie map(): {list(map(lambda z: z ** 3, liczby))}")
+print(f"Zastosowanie map(): {list(map(lambda z: z ** 4, liczby))}")
+
+# filtrowanie danych
+for i in liczby:
+    if i < 10:
+        print(i, end=" : ")
+# 3 : 6 : 9 :
+# sep
+# string inserted between values, default a space.
+# end
+# string appended after the last value, default a newline.
+# file
+print()
+
+# filter()
+print(f"Zastosowanie filter(): {list(filter(lambda z: z < 10, liczby))}")
+print(f"Zastosowanie filter(): {list(filter(lambda z: z > 10, liczby))}")
+print(f"Zastosowanie filter(): {list(filter(lambda z: z > 100, liczby))}")
+# Zastosowanie filter(): [3, 6, 9]
+# Zastosowanie filter(): [23, 45, 67, 89, 100, 200, 500]
+# Zastosowanie filter(): [200, 500]
+
+# x> 10 x <100
+print(f"Zastosowanie filter(): {list(filter(lambda x: x > 10 and x < 100, liczby))}")
+print(f"Zastosowanie filter(): {list(filter(lambda x: 10 < x < 100, liczby))}")
+# Zastosowanie filter(): [23, 45, 67, 89]
+
