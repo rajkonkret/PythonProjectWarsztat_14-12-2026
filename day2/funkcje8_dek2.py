@@ -107,5 +107,27 @@ def komunikat_wraps(message):
 print(komunikat_wraps("Radek"))
 print(komunikat_wraps.__name__)  # -> wrapper
 
+
 # po dodaniu @wraps -> komunikat_wraps
 # "__module__", "__name__", "__qualname__", "__doc__", "__annotate__", "__type_params__"
+
+def dekor_z_arg(slowa):
+    def dekor(func):
+        def wew():
+            print("Dekorator przekazał:", slowa)
+            return func()
+
+        return wew
+
+    return dekor
+
+
+@dekor_z_arg("HElo")
+def funkcja_argument():
+    print("Oryginalna funkcja")
+
+
+funkcja_argument()
+# komunikat_wraps
+# Dekorator przekazał: HElo
+# Oryginalna funkcja
