@@ -164,3 +164,11 @@ print(imiona)
 print(sorted(imiona))
 print(sorted(imiona, key=len))
 # ['Anna', 'Radek', 'Tomek', 'Zenek', 'Kornelia']
+
+pracownicy = [
+    {"imie": "Anna", "pensja": 7500, "wiek": 32},
+    {"imie": "Radek", "pensja": 17500, "wiek": 41},
+    {"imie": "Tomek", "pensja": 6500, "wiek": 29},
+    {"imie": "Marek", "pensja": 12000, "wiek": 35},
+]
+
