@@ -19,6 +19,8 @@ def kwota(transport, nocleg, wyzywienie, wycieczki, ubezpieczenie, inne, rabat=0
 
     return round(suma, 2)
 
+rabaty = [0, 5, 10, 15, 20]
+
 
 if __name__ == '__main__':
 

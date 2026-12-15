@@ -2,6 +2,8 @@ import wycieczka
 
 print(25 * "-")
 
+print(wycieczka.rabaty)  # [0, 5, 10, 15, 20]
+
 rabaty = [0, 5, 10, 15, 20]
 
 for r in rabaty:
