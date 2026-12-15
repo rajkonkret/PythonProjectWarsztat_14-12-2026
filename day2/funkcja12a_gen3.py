@@ -37,3 +37,19 @@ print(next(c))  # 3
 print(next(c))  # 3
 print(next(c))  # 2
 print(next(c))  # 1
+
+dane = [x for x in range(5)]  # list comprehensions
+print(dane)  # <class 'list'>
+print(type(dane))
+
+# wyrażenie generatorowe
+dane = (x for x in range(5))
+print(dane)  # # <generator object <genexpr> at 0x00000201B8F04E40>
+print(type(dane))  # <class 'generator'>
+
+print(next(dane))
+print(next(dane))
+print(next(dane))
+print(next(dane))
+print(next(dane))
+# print(next(dane))  # StopIteration
