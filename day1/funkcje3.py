@@ -40,3 +40,5 @@ print(multiosoba("Anna", "Toruń", 90))
 # Imie: Anna
 # Uczestnik konkursu: Anna, miejsce: Toruń, liczba punktów: 90
 # opublikowano wyniki konkurus
+
+# https://naukapythona.pl/
