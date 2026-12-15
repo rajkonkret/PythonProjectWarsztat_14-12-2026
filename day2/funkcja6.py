@@ -2,8 +2,8 @@ import turtle
 
 # rysowanie zółwiem
 t = turtle.Turtle()
-# t.speed(5)
-t.speed(-1) # maksymalna szybkość
+t.speed(5)
+# t.speed(-1) # maksymalna szybkość
 t.setheading(90)
 t.penup()
 t.goto(0, -200)
