@@ -1,2 +1,60 @@
 # zrobic dekorator
 # wypisze wynik duzymi literami
+
+print("radek".upper())  # RADEK
+
+
+def uppercase_decorator(func):
+    def wew(*args, **kwargs):
+        # *args - dowolna ilosc pozycyjnych
+        # **kwargs - dowolna ilośc nazwanych
+        return func(*args, **kwargs).upper()
+
+    return wew
+
+
+@uppercase_decorator
+def nasza_funkcja():
+    return "Hello World"
+
+
+@uppercase_decorator
+def nasza_funkcja_message(message):
+    return "Hello World" + message
+
+
+print(nasza_funkcja())
+# HELLO WORLD
+
+print(nasza_funkcja_message("Radek"))  # HELLO WORLDRADEK
+
+
+# wypisac tekst na czerwono
+# https://en.wikipedia.org/wiki/ANSI_escape_code
+
+def color_decorator(func):
+    def wrapper(*args, **kwargs):
+        # *args - dowolna ilosc pozycyjnych
+        # **kwargs - dowolna ilośc nazwanych
+        result = func(*args, **kwargs)
+        return "\033[31m" + result + "\033[0m"
+
+    return wrapper
+
+
+@color_decorator
+def nasza_funkcja_kolor(message):
+    return f"Podałeś: {message}"
+
+
+print(nasza_funkcja_kolor("Test koloru"))
+
+
+# kolejnośc ma znaczenie
+@color_decorator
+@uppercase_decorator
+def nasza_funkcja_dwa_dekoratory(message):
+    return f"Podałeś: {message}"
+
+
+print(nasza_funkcja_dwa_dekoratory("Test dwa"))
