@@ -57,7 +57,7 @@ def add_zip():
 @measure_time
 def add_np():
     result = array1 + array2  # broadcasting
-    return "OK ZIP"
+    return "OK NP"
 
 
 my_time()  # Czas wykonania funkcji: my_time: 1.0005788999988
