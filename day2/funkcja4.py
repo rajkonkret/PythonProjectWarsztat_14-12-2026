@@ -85,6 +85,8 @@ print(r1['miasto'])
 print(r1['ZIP'])
 # print(r0['ZIP']) # KeyError: 'ZIP'
 
+# def d_zip(row):
+#     return row.setdefault("ZIP", "00-000")
 d_zip = lambda row: row.setdefault("ZIP", "00-000")
 print(d_zip(r0))
 print(d_zip(r1))
@@ -93,3 +95,12 @@ print(r1)
 # 25-900
 # {'miasto': 'Kielce', 'ZIP': '00-000'}
 # {'miasto': 'Kielce', 'ZIP': '25-900'}
+
+lata = [(2000, 29.7), (1001, 33.12), (2010, 32.92)]
+print(max(lata))  # (2010, 32.92)
+print(min(lata))  # (1001, 33.12)
+
+print(max(lata, key=lambda c: c[1]))  # (1001, 33.12)
+
+print(max(map(lambda c: c[1], lata)))  # 33.12
+print(max(map(lambda c: (c[1], c[0]), lata)))  # (33.12, 1001)
