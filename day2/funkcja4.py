@@ -137,3 +137,30 @@ print(reduce(lambda x, y: x + y, [1, 2, 3, 4, 5]))  # 15
 liczby = [10, 20, 30, 40, 50]
 wynik = reduce(lambda x, y: x * y, liczby)
 print("Wynik reduce:", wynik)  # Wynik reduce: 12000000
+
+
+@lru_cache(maxsize=512)
+def fib_cached(n):
+    if n < 2:
+        return n
+    return fib_cached(n - 1) + fib_cached(n - 2)
+
+
+print(fib_cached(5))
+print(fib_cached(10))
+print(fib_cached.cache_info())
+# CacheInfo(hits=9, misses=11, maxsize=512, currsize=11)
+print(fib_cached(15))  # 610
+print(fib_cached.cache_info())
+# CacheInfo(hits=15, misses=16, maxsize=512, currsize=16)
+
+fib_cached.cache_clear()
+print(fib_cached.cache_info())
+# CacheInfo(hits=0, misses=0, maxsize=512, currsize=0)
+
+imiona = ['Radek', 'Tomek', "Zenek", "Anna", 'Kornelia']
+
+print(imiona)
+print(sorted(imiona))
+print(sorted(imiona, key=len))
+# ['Anna', 'Radek', 'Tomek', 'Zenek', 'Kornelia']
