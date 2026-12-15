@@ -36,9 +36,59 @@ print(osoba(konkurs, "Leon", "Szczebrzeszyn", 89))
 # Uczestnik konkursu: Leon, miejsce: Szczebrzeszyn, liczba punktów: 89
 
 print(multiosoba("Anna", "Toruń", 90))
+
+
 # Liczbaa punktów z bonusem: 100
 # Imie: Anna
 # Uczestnik konkursu: Anna, miejsce: Toruń, liczba punktów: 90
 # opublikowano wyniki konkurus
 
 # https://naukapythona.pl/
+
+def fun_args(*args):  # dowolna ilość argumentó pozycyjnych
+    print(args)
+    print(type(args))
+
+
+fun_args()
+fun_args(1, 2, 3)
+fun_args(1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+
+# ()
+# <class 'tuple'>
+# (1, 2, 3)
+# <class 'tuple'>
+# (1, 2, 3, 4, 5, 6, 7, 8, 9)
+# <class 'tuple'>
+
+def fun_kwargs(**kwargs):  # dowolna ilośc arg po nazwie (słownikowe)
+    print(kwargs)
+    print(type(kwargs))
+
+
+fun_kwargs()
+fun_kwargs(a=10)
+fun_kwargs(a=10, b=56, name="Radek")
+
+
+# {}
+# <class 'dict'>
+# {'a': 10}
+# <class 'dict'>
+# {'a': 10, 'b': 56, 'name': 'Radek'}
+# <class 'dict'>
+
+
+def all_args(*args, **kwargs):
+    print(args, kwargs)
+
+
+all_args()
+all_args(1, 2, 3)
+all_args(a=10)
+all_args(1, 2, z=90)
+# () {}
+# (1, 2, 3) {}
+# () {'a': 10}
+# (1, 2) {'z': 90}
