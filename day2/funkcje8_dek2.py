@@ -1,5 +1,6 @@
 # zrobic dekorator
 # wypisze wynik duzymi literami
+from functools import wraps
 
 print("radek".upper())  # RADEK
 
@@ -83,4 +84,28 @@ def czerwony_bold(func):
 def komunikat():
     return "Uwaga! Wystąpił bład!"
 
+
 komunikat()
+
+
+def color_decorator_wraps(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        # *args - dowolna ilosc pozycyjnych
+        # **kwargs - dowolna ilośc nazwanych
+        result = func(*args, **kwargs)
+        return "\033[31m" + result + "\033[0m"
+
+    return wrapper
+
+
+@color_decorator_wraps
+def komunikat_wraps(message):
+    return f"Podałeś: {message}"
+
+
+print(komunikat_wraps("Radek"))
+print(komunikat_wraps.__name__)  # -> wrapper
+
+# po dodaniu @wraps -> komunikat_wraps
+# "__module__", "__name__", "__qualname__", "__doc__", "__annotate__", "__type_params__"
