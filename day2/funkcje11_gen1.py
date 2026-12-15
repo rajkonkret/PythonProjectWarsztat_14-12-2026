@@ -55,3 +55,16 @@ for k in kwa2:
     print(k)
     print('przetwarzam dane...')
     time.sleep(2)
+
+kwa3 = kwadrat_gen(5)
+kwa4 = kwadrat_gen(5)
+
+print(next(kwa3))
+print(next(kwa3))
+print(next(kwa3))
+
+print(next(kwa4))
+print(next(kwa4))
+print(next(kwa4))
+
+print(next(kwa3))
