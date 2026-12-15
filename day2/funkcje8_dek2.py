@@ -58,3 +58,29 @@ def nasza_funkcja_dwa_dekoratory(message):
 
 
 print(nasza_funkcja_dwa_dekoratory("Test dwa"))
+
+# colorama
+from colorama import Fore, Style, init
+
+# pip install colorama
+
+
+init(autoreset=True)
+
+
+def czerwony_bold(func):
+    def wrapper(*args, **kwargs):
+        wynik = func(*args, **kwargs)
+
+        print(Style.BRIGHT + Fore.RED + str(wynik) + Style.RESET_ALL)
+
+        return wynik
+
+    return wrapper
+
+
+@czerwony_bold
+def komunikat():
+    return "Uwaga! Wystąpił bład!"
+
+komunikat()
