@@ -10,9 +10,35 @@
 
 class MyFirstClass:
     """
-    Kalsa w Pythona
+    Klasa w Pythona
     """
 
+    def __init__(self, x=0, y=0):
+        """
+        Metoda inicjalizująca
+        :param x:
+        :param y:
+        """
+        # self - obiekt
+        # self.x = x
+        # self.y = y
+        self.move(x, y)
+
+    def move(self, x: int, y: int) -> None:
+        """
+        Zmienia x i y na nowe wartości
+        :param x:
+        :param y:
+        :return:
+        """
+        self.x = x
+        self.y = y
+
+    def reset(self):
+        self.move(0, 0)
+
+    def __str__(self) -> str:
+        return f"{self.x, self.y}"
 
 print(MyFirstClass.__doc__)
 # Kalsa w Pythona
@@ -21,3 +47,19 @@ print(MyFirstClass.__doc__)
 #  cd .\day3
 #  pydoc -b
 # pydoc -w .\kl1.py
+
+ob = MyFirstClass()
+print(ob)  # <__main__.MyFirstClass object at 0x0000017624443B60>
+print(ob.x)
+print(ob.y)
+
+point1 = MyFirstClass(5, 9)
+print(point1.x)
+print(point1.y)
+
+point1.move(56, 93)
+print(point1)
+# po nadpisaniu __str__
+# (56, 93)
+
+# reset()
