@@ -1,3 +1,6 @@
+from mypy import mro
+
+
 class A:
     """
     Kalsa A
@@ -62,4 +65,62 @@ class E(A, B):
 e = E()
 e.method()  # Metoda z kalsy E
 print(E.__mro__)
+
+
 # (<class '__main__.E'>, <class '__main__.A'>, <class '__main__.B'>, <class 'object'>)
+
+class F(A, B):
+    """
+    Chcemy uzyc metody z klasy B
+    """
+
+    def method(self):
+        B.method(self)  # jawnie wskazujemy klasę B
+
+
+f = F()
+f.method()  # Metoda z kalsy B
+print(F.__mro__)
+
+
+# (<class '__main__.F'>, <class '__main__.A'>, <class '__main__.B'>, <class 'object'>)
+
+class G(A, B):
+    def method(self):
+        super().method()  # super() - klasa wyższa
+        print("Dopisane")
+        B.method(self)
+
+
+g = G()
+g.method()
+# Metoda z klasy A
+# Dopisane
+# Metoda z kalsy B
+
+print(G.__mro__)
+
+
+# (<class '__main__.G'>, <class '__main__.A'>, <class '__main__.B'>, <class 'object'>)
+
+# problem dziedziczenia po wielu klasach
+# class H(A, F):
+#     def method(self):
+#         super().method()  # super() - klasa wyższa
+#         print("Dopisane")
+#         # B.method(self)
+#
+#
+# print(H.__mro__)
+# TypeError: Cannot create a consistent method resolution order (MRO) for bases A, F
+
+# kolejność ma znaczenie
+class H(F, A):
+    def method(self):
+        super().method()  # super() - klasa wyższa
+        print("Dopisane")
+
+
+print(H.__mro__)
+# (<class '__main__.H'>, <class '__main__.F'>, <class '__main__.A'>, <class
+# '__main__.B'>, <class 'object'>)
