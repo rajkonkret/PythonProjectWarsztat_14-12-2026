@@ -53,3 +53,25 @@ def test_filter_transactions_income():
     ]
 
     assert tr.filter_transactions(tr.transactions, "income") == expected_list
+
+
+# testy parametryzowane
+import pytest
+
+
+@pytest.mark.parametrize(
+    "kind,currency,expected",
+    [
+        ("income", "USD", 1000 + 500 + 700),
+        ("income", "EUR", 100),
+        ("expense", "USD", 200 + 300),
+        ("expense", "EUR", 400),
+    ],
+)
+def test_process_transactions_param(kind, currency, expected):
+    assert tr.process_transactions(tr.transactions, kind, currency) == expected
+
+# day3/tests/test_transakcje.py::test_process_transactions_param[income-USD-2200] PASSED [ 25%]
+# day3/tests/test_transakcje.py::test_process_transactions_param[income-EUR-100] PASSED [ 50%]
+# day3/tests/test_transakcje.py::test_process_transactions_param[expense-USD-500] PASSED [ 75%]
+# day3/tests/test_transakcje.py::test_process_transactions_param[expense-EUR-400] PASSED [100%]
