@@ -79,3 +79,9 @@ print(point1)
 point1.reset()
 print(point1)
 # (0, 0)
+
+point2 = MyFirstClass()
+point2.move(78, 65)
+print(point2)  # (78, 65)
+
+print(point2.calculate(point1))  # 101.53324578678651
