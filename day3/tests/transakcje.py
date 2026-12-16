@@ -60,5 +60,25 @@ def process_transactions(transactions, transaction_type, currency):
 
     return total
 
+# pip install pytest
+def tests_transactions_processing():
+    assert (map_transactions(
+        filter_transactions(transactions, "income"), "USD",
+    ) == [1000, 500, 700, 0]
+            )
+
 
 print(process_transactions(transactions, "expense", "EUR"))
+# 400
+
+#  pytest -v .\day3\tests\transakcje.py
+# (.venv) PS C:\Users\CSComarch\PycharmProjects\PythonProjectWarsztat_14-12-2026> pytest -vvv .\day3\tests\transakcje.py                                                                ================================================================================ test session starts ================================================================================
+# platform win32 -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\CSComarch\PycharmProjects\PythonProjectWarsztat_14-12-2026\.venv\Scripts\python.exe
+# cachedir: .pytest_cache
+# rootdir: C:\Users\CSComarch\PycharmProjects\PythonProjectWarsztat_14-12-2026
+# collected 1 item
+#
+# day3/tests/transakcje.py::tests_transactions_processing PASSED                                                                                                                 [100%]
+#
+# ================================================================================= 1 passed in 0.06s =================================================================================
+# (.venv) PS C:\Users\CSComarch\PycharmProjects\PythonProjectWarsztat_14-12-2026>
