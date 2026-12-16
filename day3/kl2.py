@@ -21,6 +21,15 @@ class Contact:
         return f"{self.name} {self.email}"
 
 
+class Suplier(Contact):
+    """
+    Klasa dziedziczy po klasie Contact
+    """
+
+    def order(self, order):
+        print(f"{order} zamówiono od {self.name}")
+
+
 c1 = Contact("Radek", "radek@wp.pl")
 c2 = Contact("Tomek", "tomek@wp.pl")
 c3 = Contact("Anna", "anna@wp.pl")
@@ -46,3 +55,15 @@ print(Contact.x)
 # Test
 # TEST2
 # Test
+
+c2.z = "Radek"
+print(c2.z)  # Radek
+
+sup1 = Suplier("Kasia", "kasia@wp.pl")
+print(sup1)  # Kasia kasia@wp.pl
+print(sup1.all_contacts)
+# [Radek radek@wp.pl, Tomek tomek@wp.pl,
+# Anna anna@wp.pl, Kasia kasia@wp.pl]
+
+sup1.order("kawa")
+# kawa zamówiono od Kasia
