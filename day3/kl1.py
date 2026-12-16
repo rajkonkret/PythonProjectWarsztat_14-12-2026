@@ -7,6 +7,8 @@
 # hermetyzacja, dziedziczenie, polimorfizm, abstrakcja
 
 # KISS, DRY, SOLID
+import math
+
 
 class MyFirstClass:
     """
@@ -37,8 +39,19 @@ class MyFirstClass:
     def reset(self):
         self.move(0, 0)
 
+    def calculate(self, other: "MyFirstClass") -> float:
+        """
+        For a two dimensional point (x, y),
+         gives the hypotenuse using the Pythagorean theorem: sqrt(x*x + y*y).
+        :param other:
+        :return:
+        """
+
+        return math.hypot(self.x - other.x, self.y - other.y)
+
     def __str__(self) -> str:
         return f"{self.x, self.y}"
+
 
 print(MyFirstClass.__doc__)
 # Kalsa w Pythona
@@ -63,3 +76,6 @@ print(point1)
 # (56, 93)
 
 # reset()
+point1.reset()
+print(point1)
+# (0, 0)
