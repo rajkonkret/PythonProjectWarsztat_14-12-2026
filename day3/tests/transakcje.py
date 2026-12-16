@@ -38,7 +38,8 @@ def map_transactions(transactions, currency):
 
     return list(
         map(
-            lambda x: x['amount'] if x['currency'] == currency else 0, transactions,
+            lambda x: x['amount'] if x['currency'] == currency else 0,
+            transactions,
         ),
     )
 
@@ -58,3 +59,6 @@ def process_transactions(transactions, transaction_type, currency):
     total = reduce_transactions(mapped)
 
     return total
+
+
+print(process_transactions(transactions, "expense", "EUR"))
