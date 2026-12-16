@@ -67,8 +67,8 @@ def tests_transactions_processing():
     ) == [1000, 500, 700, 0]
             )
 
-
-print(process_transactions(transactions, "expense", "EUR"))
+if __name__ == '__main__':
+    print(process_transactions(transactions, "expense", "EUR"))
 # 400
 
 #  pytest -v .\day3\tests\transakcje.py
