@@ -13,3 +13,27 @@ transactions = [
 # zsumowac te transakcji - reduce
 
 #  raport
+
+def filter_transactions(transactions, transaction_type):
+    """
+    Filtruje transakcje po typie transakcji: income, expense
+    :param transactions:
+    :param transaction_type: income, expense
+    :return: list
+    """
+
+
+def map_transactions(transactions, currency):
+    """
+    Mapuje transakcje spełniające warunek waluty
+    :param transactions:
+    :param currency:  i.e. USD,EUR
+    :return: list
+    """
+
+def reduce_transactions(mapped):
+    """
+    Zsumuje kwoty transakcji
+    :param mapped:
+    :return: sum
+    """
