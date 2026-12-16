@@ -7,3 +7,9 @@ transactions = [
     {'id': 6, "type": "expense", "amount": 400, "currency": "EUR"},
     {'id': 7, "type": "income", "amount": 100, "currency": "EUR"},
 ]
+
+# filtrowanie transakcji - type -> list
+# mapowanie transakcje -> currency -> list -> 0
+# zsumowac te transakcji - reduce
+
+#  raport
