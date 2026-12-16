@@ -52,6 +52,9 @@ class MyFirstClass:
     def __str__(self) -> str:
         return f"{self.x, self.y}"
 
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}{self.x, self.y}"
+
 
 print(MyFirstClass.__doc__)
 # Kalsa w Pythona
@@ -85,3 +88,24 @@ point2.move(78, 65)
 print(point2)  # (78, 65)
 
 print(point2.calculate(point1))  # 101.53324578678651
+
+point3 = MyFirstClass(43, 2)
+point4 = MyFirstClass(13, 89)
+
+print(point3.calculate(point4))  # 92.02716990106781
+
+lista = [point1, point2, point3, point4, ob]
+print(lista)
+# __str__ -> print(), str()
+# [<__main__.MyFirstClass object at 0x000001C8AADBBB10>,
+# <__main__.MyFirstClass object at 0x000001C8AADBBD90>,
+# <__main__.MyFirstClass object at 0x000001C8AADCBCE0>,
+# <__main__.MyFirstClass object at 0x000001C8AADCBE10>,
+# <__main__.MyFirstClass object at 0x000001C8AADD3B60>]
+
+# po nadpisaniu __repr__ - bardziej uzyteczna forma dla programisty
+# [MyFirstClass(0, 0),
+# MyFirstClass(78, 65),
+# MyFirstClass(43, 2),
+# MyFirstClass(13, 89),
+# MyFirstClass(0, 0)]
