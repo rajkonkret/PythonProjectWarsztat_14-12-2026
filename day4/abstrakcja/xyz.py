@@ -17,8 +17,9 @@ class XYZ(Prototyp):
     def info(self, msg):
         return msg * 3
 
-
-xyz = XYZ(5)
-# TypeError:
-# Can't instantiate abstract class XYZ without an implementation
-# for abstract methods 'info', 'policz'
+if __name__ == '__main__':
+    print()
+    # xyz = XYZ(5)
+    # TypeError:
+    # Can't instantiate abstract class XYZ without an implementation
+    # for abstract methods 'info', 'policz'
