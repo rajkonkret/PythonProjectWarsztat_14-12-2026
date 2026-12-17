@@ -14,4 +14,4 @@ finally:
     if sql_connection:
         sql_connection.close()
 # Baza danych jest podłaczona
-# sql manager studio, oracle Gui, phpmyadmin, pgAdmin, dBeaver,
+# sql manager studio, oracle Gui, phpmyadmin, pgAdmin, dBeaver, TablePlus
