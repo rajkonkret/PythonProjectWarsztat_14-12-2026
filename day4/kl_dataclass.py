@@ -34,17 +34,19 @@ class Person:
         print("My name is:", self.first_name)
 
 
-p2 = Person("Jan", "Kowalski", 1)
-print(p2)
-# Person(first_name='Jan', last_name='Kowalski', id=1)
+if __name__ == '__main__':
 
-p3 = Person("Maciek", "Arbuz", 2)
-print(p3)
-# Person(first_name='Maciek', last_name='Arbuz', id=2)
+    p2 = Person("Jan", "Kowalski", 1)
+    print(p2)
+    # Person(first_name='Jan', last_name='Kowalski', id=1)
 
-people = [p2, p3]
+    p3 = Person("Maciek", "Arbuz", 2)
+    print(p3)
+    # Person(first_name='Maciek', last_name='Arbuz', id=2)
 
-# pickle - serializacja i deserializacja obiektów
-# wb
-with open('dane.pckl', "wb") as f:
-    pickle.dump(people, f)
+    people = [p2, p3]
+
+    # pickle - serializacja i deserializacja obiektów
+    # wb
+    with open('dane.pckl', "wb") as f:
+        pickle.dump(people, f)
