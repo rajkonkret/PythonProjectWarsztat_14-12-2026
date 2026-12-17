@@ -33,3 +33,15 @@ class Count:
 
 
 print(50 * "-")
+
+counter = Count(1, 5)
+print(next(counter))
+print(next(counter))
+print(next(counter))
+print(next(counter))
+print(next(counter))
+try:
+    print(next(counter))
+except StopIteration as e:
+    print("Koniec danych", e)
+# Koniec danych
