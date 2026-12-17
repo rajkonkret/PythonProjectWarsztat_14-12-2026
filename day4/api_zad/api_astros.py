@@ -6,6 +6,7 @@
 # PUT / PATCH: Aktualizacja zasobu (całości lub części).
 # DELETE: Usuwanie zasobu.
 # https://github.com/public-apis/public-apis
+from typing import List
 
 # klient http
 # requests, httpx, aiohttp
@@ -29,3 +30,36 @@ for i in response_data:
 # people
 # number
 # message
+
+from pydantic import BaseModel
+
+
+class Astronaut(BaseModel):
+    name: str
+    craft: str
+
+
+class AstroData(BaseModel):
+    message: str
+    people: List[Astronaut]
+    number: int
+    # number: str
+
+
+data = AstroData(**response.json())
+print(data)
+
+for astronaut in data.people:
+    print(f"Name: {astronaut.name}, craft: {astronaut.craft}")
+# Name: Oleg Kononenko, craft: ISS
+# Name: Nikolai Chub, craft: ISS
+# Name: Tracy Caldwell Dyson, craft: ISS
+# Name: Matthew Dominick, craft: ISS
+# Name: Michael Barratt, craft: ISS
+# Name: Jeanette Epps, craft: ISS
+# Name: Alexander Grebenkin, craft: ISS
+# Name: Butch Wilmore, craft: ISS
+# Name: Sunita Williams, craft: ISS
+# Name: Li Guangsu, craft: Tiangong
+# Name: Li Cong, craft: Tiangong
+# Name: Ye Guangfu, craft: Tiangong
