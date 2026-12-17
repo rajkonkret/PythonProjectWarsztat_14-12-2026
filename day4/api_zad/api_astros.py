@@ -6,3 +6,26 @@
 # PUT / PATCH: Aktualizacja zasobu (całości lub części).
 # DELETE: Usuwanie zasobu.
 # https://github.com/public-apis/public-apis
+
+# klient http
+# requests, httpx, aiohttp
+
+import requests
+
+url = "http://api.open-notify.org/astros.json"
+
+response = requests.get(url)
+print(response)
+# <Response [200]>
+# https://pl.wikipedia.org/wiki/Kod_odpowiedzi_HTTP
+
+print(response.text)
+
+response_data = response.json()
+print(response_data)
+
+for i in response_data:
+    print(i)
+# people
+# number
+# message
