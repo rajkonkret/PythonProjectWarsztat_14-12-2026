@@ -25,6 +25,11 @@ class NumberDecimal:
     def __eq__(self, other) -> bool:
         return self.values == other.values
 
+    def __add__(self, other):
+        if isinstance(other, NumberDecimal):
+            return self.values + other.values
+        return NotImplemented
+
 
 num3 = NumberDecimal(5)
 num4 = NumberDecimal(10)
@@ -34,3 +39,8 @@ num5 = NumberDecimal(10)
 print(num5 == num4)  # True
 
 print(num5 > num3)  # True
+
+print(5 + 5)
+# print(num3 + num5)
+# TypeError: unsupported operand type(s) for +: 'NumberDecimal' and 'NumberDecimal'
+# po dodaniu __add__ wynik -> 10
